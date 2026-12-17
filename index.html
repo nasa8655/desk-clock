@@ -27,12 +27,12 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
 <div class="panel-inner"><h2 id="panel-title" tabindex="-1">時計設定</h2>
 <fieldset><legend>昼間の背景</legend><label>写真を選ぶ<input id="dayPhoto" type="file" accept="image/*"></label><button id="dayClear" type="button">昼間の背景をリセット</button></fieldset>
 <fieldset><legend>夜間の背景</legend><label>写真を選ぶ<input id="nightPhoto" type="file" accept="image/*"></label><button id="nightClear" type="button">夜間の背景をリセット</button></fieldset>
-<p><small id="photoStatus" role="status">写真はこの端末に保存されます。</small></p>
+<p><small id="photoStatus" role="status">写真はこの端末に保存されます。高画質にするには写真を選び直してください。</small></p>
 <label>昼間の明るさ <output id="dv"></output><input id="day" type="range" min="0" max="100"></label>
 <label>夜間の明るさ <output id="nv"></output><input id="night" type="range" min="0" max="100"></label>
 <label>夜間開始<input id="start" type="time"></label><label>夜間終了<input id="end" type="time"></label>
 <label>秒を表示<input id="seconds" type="checkbox"></label><label>12時間表示<input id="twelve" type="checkbox"></label>
-<label>文字サイズ<input id="size" type="range" min="50" max="140"></label>
+<label>時計の大きさ<input id="size" type="range" min="50" max="140"></label>
 <fieldset><legend>昼間の時計</legend>
 <label>フォント<select id="dayFont"><option value="system">標準</option><option value="rounded">丸ゴシック</option><option value="serif">明朝</option><option value="mono">等幅</option></select></label>
 <label>太さ<select id="dayWeight"><option value="200">細い</option><option value="400">標準</option><option value="600">やや太い</option><option value="700">太い</option><option value="900">極太</option></select></label>
@@ -77,6 +77,41 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
     var legacyPhoto=localStorage.getItem('clockPhoto')||'';
     ['day','night'].forEach(function(mode){var value=localStorage.getItem('clockPhoto_'+mode);photos[mode]=value===null?legacyPhoto:value;});
   }catch(e){$('photoStatus').textContent='写真の保存データを読み込めませんでした。';}
+  // New selections are kept as original image files in IndexedDB. Old photos are
+  // left untouched and remain the fallback until a new photo or reset is saved.
+  var photoUrls={day:'',night:''}, photoVersions={day:0,night:0}, photoQueues={day:Promise.resolve(),night:Promise.resolve()};
+  var photoDB=new Promise(function(resolve,reject){
+    if(!window.indexedDB){reject(new Error('unavailable'));return;}
+    var req=indexedDB.open('deskClockPhotos',1);
+    req.onupgradeneeded=function(){req.result.createObjectStore('photos');};
+    req.onsuccess=function(){resolve(req.result);};
+    req.onerror=function(){reject(req.error||new Error('open failed'));};
+    req.onblocked=function(){reject(new Error('blocked'));};
+  });
+  function setPhoto(mode,blob){
+    var old=photoUrls[mode],url=blob?URL.createObjectURL(blob):'';
+    photoUrls[mode]=url;photos[mode]=url;tick();
+    if(old)URL.revokeObjectURL(old);
+  }
+  function readPhoto(mode){
+    var version=photoVersions[mode];
+    photoDB.then(function(db){return new Promise(function(resolve,reject){
+      var tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').get(mode);
+      req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};
+    });}).then(function(value){
+      if(version===photoVersions[mode] && value!==undefined)setPhoto(mode,value);
+    }).catch(function(){$('photoStatus').textContent='保存済みの高画質写真を読み込めませんでした。ブラウザの保存設定や空き容量を確認してください。';});
+  }
+  function writePhoto(mode,value){
+    return photoDB.then(function(db){return new Promise(function(resolve,reject){
+      var tx=db.transaction('photos','readwrite');
+      tx.objectStore('photos').put(value,mode);
+      tx.oncomplete=function(){resolve();};
+      tx.onerror=function(){reject(tx.error||new Error('save failed'));};
+      tx.onabort=function(){reject(tx.error||new Error('save aborted'));};
+    });});
+  }
+  ['day','night'].forEach(readPhoto);
   function updateControl(k){var el=$(k);if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k];}
   keys.forEach(function(k){var el=$(k);updateControl(k);el.addEventListener('input',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});el.addEventListener('change',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});});
   function minutes(t){var parts=String(t).split(':');return Number(parts[0])*60+Number(parts[1]);}
@@ -104,23 +139,22 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
       var input=this,f=input.files[0];if(!f)return;
       var sequence=++photoSequence[mode],im=new Image(),u=URL.createObjectURL(f);
       im.onload=function(){
-        try{
-          var c=document.createElement('canvas'),r=Math.min(1,1800/Math.max(im.width,im.height));
-          c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-          var photo=c.toDataURL('image/jpeg',.8);
-          if(sequence===photoSequence[mode]){
-            try{localStorage.setItem('clockPhoto_'+mode,photo);photos[mode]=photo;tick();$('photoStatus').textContent=name+'の写真を保存しました。';}
-            catch(e){$('photoStatus').textContent=name+'の写真を保存できませんでした。端末の保存容量を確認してください。以前の写真はそのままです。';}
-          }
-        }catch(e){$('photoStatus').textContent='写真を処理できませんでした。別の写真をお試しください。';}
         URL.revokeObjectURL(u);input.value='';
+        photoQueues[mode]=photoQueues[mode].catch(function(){}).then(function(){
+          if(sequence!==photoSequence[mode])return;
+          return writePhoto(mode,f).then(function(){
+            ++photoVersions[mode];setPhoto(mode,f);$('photoStatus').textContent=name+'の写真を高画質で保存しました。';
+          });
+        }).catch(function(){if(sequence===photoSequence[mode])$('photoStatus').textContent='写真を保存できませんでした。端末の空き容量やブラウザの保存設定を確認してください。以前の写真はそのままです。';});
       };
-      im.onerror=function(){URL.revokeObjectURL(u);input.value='';$('photoStatus').textContent='写真を読み込めませんでした。';};im.src=u;
+      im.onerror=function(){URL.revokeObjectURL(u);input.value='';if(sequence===photoSequence[mode])$('photoStatus').textContent='写真を読み込めませんでした。別の写真をお試しください。';};im.src=u;
     };
     $(mode+'Clear').onclick=function(){
-      ++photoSequence[mode];
-      try{localStorage.setItem('clockPhoto_'+mode,'');photos[mode]='';$(mode+'Photo').value='';tick();$('photoStatus').textContent=name+'の背景をリセットしました。';}
-      catch(e){$('photoStatus').textContent='背景をリセットできませんでした。端末の保存容量を確認してください。';}
+      var sequence=++photoSequence[mode];$(mode+'Photo').value='';
+      photoQueues[mode]=photoQueues[mode].catch(function(){}).then(function(){
+        if(sequence!==photoSequence[mode])return;
+        return writePhoto(mode,null).then(function(){++photoVersions[mode];setPhoto(mode,null);$('photoStatus').textContent=name+'の背景をリセットしました。';});
+      }).catch(function(){if(sequence===photoSequence[mode])$('photoStatus').textContent='背景をリセットできませんでした。ブラウザの保存設定や空き容量を確認してください。';});
     };
   });
   var lock,wanted=false;
