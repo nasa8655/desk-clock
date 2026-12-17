@@ -1,1 +1,98 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Desk Clock</title><style>*{box-sizing:border-box}body{margin:0;background:#10141b;color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif}#bg,#shade{position:fixed;inset:0;pointer-events:none}#bg{background:linear-gradient(145deg,#263747,#080b10);background-size:cover;background-position:center}#shade{background:black}main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 2px 15px #0008}#time{font-size:clamp(60px,18vw,35vh);font-weight:200;line-height:1;font-variant-numeric:tabular-nums}#date{font-size:clamp(16px,3vw,30px);margin-bottom:15px}button,a{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:12px 18px;font:inherit;text-decoration:none}#gear{position:fixed;bottom:20px;right:20px}#music{position:fixed;bottom:20px;left:20px}dialog{background:#20242b;color:white;border:1px solid #555;border-radius:20px;width:min(92vw,460px);max-height:90vh;overflow:auto;padding:24px}dialog::backdrop{background:#0009}label{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:12px}input,select{max-width:55%;font:inherit}small{color:#bbb}h2{margin-top:0}</style><div id="bg"></div><main id="face"><div id="date"></div><div id="time"></div></main><div id="shade"></div><a id="music" href="music://">♫ Music</a><button id="gear">⚙</button><dialog id="panel"><h2>時計設定</h2><label>背景写真<input id="photo" type="file" accept="image/*"></label><button id="clear">背景をリセット</button><label>昼間の明るさ <span id="dv"></span><input id="day" type="range" min="0" max="100"></label><label>夜間の明るさ <span id="nv"></span><input id="night" type="range" min="0" max="100"></label><label>夜間開始<input id="start" type="time"></label><label>夜間終了<input id="end" type="time"></label><label>夜間の赤色表示<input id="red" type="checkbox"></label><label>秒を表示<input id="seconds" type="checkbox"></label><label>12時間表示<input id="twelve" type="checkbox"></label><label>時計の位置<select id="pos"><option value="center">中央</option><option value="flex-start">上</option><option value="flex-end">下</option></select></label><label>文字サイズ<input id="size" type="range" min="50" max="140"></label><button id="wake">常時点灯を有効化</button><p><small id="status">端末の自動ロックを「なし」にすると確実です。明るさは画面上の黒いフィルターで調整します。</small></p><button id="close">閉じる</button></dialog><script>const $=id=>document.getElementById(id);let s={day:80,night:5,start:'22:00',end:'07:00',red:false,seconds:false,twelve:false,pos:'center',size:100};try{Object.assign(s,JSON.parse(localStorage.getItem('clockSettings')||'{}'));let p=localStorage.getItem('clockPhoto');if(p)$('bg').style.backgroundImage=`url(${p})`}catch(e){}function save(){try{localStorage.setItem('clockSettings',JSON.stringify(s))}catch(e){}}for(let k of Object.keys(s)){let el=$(k);if(el.type==='checkbox')el.checked=s[k];else el.value=s[k];el.oninput=()=>{s[k]=el.type==='checkbox'?el.checked:el.value;save();tick()}}function tick(){let d=new Date(),m=d.getHours()*60+d.getMinutes(),mins=t=>{let [h,n]=t.split(':').map(Number);return h*60+n},a=mins(s.start),b=mins(s.end),night=a<b?m>=a&&m<b:m>=a||m<b;let h=d.getHours();$('time').textContent=(s.twelve?(h%12||12):String(h).padStart(2,'0'))+':'+String(d.getMinutes()).padStart(2,'0')+(s.seconds?':'+String(d.getSeconds()).padStart(2,'0'):'');$('date').textContent=d.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long'})+(s.twelve?(h<12?' AM':' PM'):'');$('shade').style.opacity=1-Number(night?s.night:s.day)/100;$('face').style.color=night&&s.red?'#ff3333':'white';$('face').style.justifyContent=s.pos;$('face').style.padding='65px 0';$('time').style.fontSize=`min(${(s.seconds?12:18)*s.size/100}vw,${35*s.size/100}vh)`;$('dv').textContent=s.day+'%';$('nv').textContent=s.night+'%'}setInterval(tick,500);tick();$('gear').onclick=()=>$('panel').showModal();$('close').onclick=()=>$('panel').close();$('photo').onchange=()=>{let f=$('photo').files[0];if(!f)return;let im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{let c=document.createElement('canvas'),r=Math.min(1,1800/Math.max(im.width,im.height));c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let p=c.toDataURL('image/jpeg',.8);$('bg').style.backgroundImage=`url(${p})`;try{localStorage.setItem('clockPhoto',p)}catch(e){$('status').textContent='写真の保存容量が不足しています。'}URL.revokeObjectURL(u)};im.src=u};$('clear').onclick=()=>{$('bg').style.backgroundImage='';try{localStorage.removeItem('clockPhoto')}catch(e){}};let lock,wanted=false;async function wake(){try{lock=await navigator.wakeLock.request('screen');$('status').textContent='常時点灯を要求しました。'}catch(e){$('status').textContent='この環境では常時点灯APIが利用できません。設定で自動ロックを「なし」にしてください。'}}$('wake').onclick=()=>{wanted=true;wake()};document.addEventListener('visibilitychange',()=>{if(wanted&&document.visibilityState==='visible')wake()});</script></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Desk Clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10141b;color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+#bg,#shade{position:fixed;inset:0;pointer-events:none}#bg{background:linear-gradient(145deg,#263747,#080b10);background-size:cover;background-position:center}#shade{background:#000}
+#face{position:fixed;text-align:center;white-space:nowrap;text-shadow:0 2px 15px #0008}
+#time{font-size:min(18vw,35vh);line-height:1;font-variant-numeric:tabular-nums}#date{font-size:clamp(16px,3vw,30px);margin-bottom:15px}
+button,a{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:12px 18px;font:inherit;text-decoration:none}button{cursor:pointer}
+#gear{position:fixed;bottom:20px;right:20px}#music{position:fixed;bottom:20px;left:20px}
+#panel{display:none;position:fixed;z-index:10;inset:0;background:#0009;overflow:auto;padding:20px 0}
+#panel.open{display:flex;align-items:safe center;justify-content:center}
+.panel-inner{margin:auto;background:#20242b;color:white;border:1px solid #555;border-radius:20px;width:min(92vw,460px);padding:24px}
+label{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:12px}input,select{max-width:55%;font:inherit}input[type=range]{width:45%}input[type=color]{width:64px;height:38px}small{color:#bbb}h2{margin-top:0}h3{margin:22px 0 6px}fieldset{border:1px solid #555;border-radius:14px;margin:18px 0;padding:0 14px 8px}legend{padding:0 6px}output{min-width:3em;text-align:right}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main id="face"><div id="date"></div><div id="time"></div></main>
+<div id="shade"></div>
+<a id="music" href="music://">♫ Music</a><button id="gear" type="button" aria-label="時計設定">⚙</button>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+<div class="panel-inner"><h2 id="panel-title" tabindex="-1">時計設定</h2>
+<label>背景写真<input id="photo" type="file" accept="image/*"></label><button id="clear" type="button">背景をリセット</button>
+<label>昼間の明るさ <output id="dv"></output><input id="day" type="range" min="0" max="100"></label>
+<label>夜間の明るさ <output id="nv"></output><input id="night" type="range" min="0" max="100"></label>
+<label>夜間開始<input id="start" type="time"></label><label>夜間終了<input id="end" type="time"></label>
+<label>秒を表示<input id="seconds" type="checkbox"></label><label>12時間表示<input id="twelve" type="checkbox"></label>
+<label>文字サイズ<input id="size" type="range" min="50" max="140"></label>
+<fieldset><legend>昼間の時計</legend>
+<label>フォント<select id="dayFont"><option value="system">標準</option><option value="rounded">丸ゴシック</option><option value="serif">明朝</option><option value="mono">等幅</option></select></label>
+<label>太さ<select id="dayWeight"><option value="200">細い</option><option value="400">標準</option><option value="600">やや太い</option><option value="700">太い</option><option value="900">極太</option></select></label>
+<label>色<input id="dayColor" type="color"></label>
+<label>左右位置 <output id="dayXValue"></output><input id="dayX" type="range" min="0" max="100"></label>
+<label>上下位置 <output id="dayYValue"></output><input id="dayY" type="range" min="0" max="100"></label>
+</fieldset>
+<fieldset><legend>夜間の時計</legend>
+<label>フォント<select id="nightFont"><option value="system">標準</option><option value="rounded">丸ゴシック</option><option value="serif">明朝</option><option value="mono">等幅</option></select></label>
+<label>太さ<select id="nightWeight"><option value="200">細い</option><option value="400">標準</option><option value="600">やや太い</option><option value="700">太い</option><option value="900">極太</option></select></label>
+<label>色<input id="nightColor" type="color"></label>
+<label>左右位置 <output id="nightXValue"></output><input id="nightX" type="range" min="0" max="100"></label>
+<label>上下位置 <output id="nightYValue"></output><input id="nightY" type="range" min="0" max="100"></label>
+</fieldset>
+<p><small>時計は設定した時刻に昼間・夜間の表示へ自動で切り替わります。</small></p>
+<button id="wake" type="button">常時点灯を有効化</button><p><small id="status">端末の自動ロックを「なし」にすると確実です。明るさは画面上の黒いフィルターで調整します。</small></p>
+<button id="close" type="button">閉じる</button></div></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var defaults={day:80,night:5,start:'22:00',end:'07:00',seconds:false,twelve:false,size:100,
+    dayFont:'system',dayWeight:'200',dayColor:'#ffffff',dayX:50,dayY:50,
+    nightFont:'system',nightWeight:'200',nightColor:'#ffffff',nightX:50,nightY:50};
+  var stored={};
+  try{stored=JSON.parse(localStorage.getItem('clockSettings')||'{}')||{};}catch(e){}
+  // Carry forward the original app's position and optional night-red settings.
+  var oldY=stored.pos==='flex-start'?0:stored.pos==='flex-end'?100:50;
+  if(stored.dayY===undefined)stored.dayY=oldY;
+  if(stored.nightY===undefined)stored.nightY=oldY;
+  if(stored.nightColor===undefined && stored.red)stored.nightColor='#ff3333';
+  var s=Object.assign({},defaults,stored);
+  var keys=Object.keys(defaults);
+  var fonts={system:'-apple-system,BlinkMacSystemFont,sans-serif',rounded:'ui-rounded,"Hiragino Maru Gothic ProN",sans-serif',serif:'"Hiragino Mincho ProN",Georgia,serif',mono:'Menlo,monospace'};
+  function save(){try{localStorage.setItem('clockSettings',JSON.stringify(s));}catch(e){}}
+  function updateControl(k){var el=$(k);if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k];}
+  keys.forEach(function(k){var el=$(k);updateControl(k);el.addEventListener('input',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});el.addEventListener('change',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});});
+  function minutes(t){var parts=String(t).split(':');return Number(parts[0])*60+Number(parts[1]);}
+  function tick(){
+    var d=new Date(),m=d.getHours()*60+d.getMinutes(),a=minutes(s.start),b=minutes(s.end);
+    var isNight=a<b?m>=a&&m<b:m>=a||m<b,mode=isNight?'night':'day',h=d.getHours();
+    var pad=function(n){return String(n).padStart(2,'0');};
+    $('time').textContent=(s.twelve?(h%12||12):pad(h))+':'+pad(d.getMinutes())+(s.seconds?':'+pad(d.getSeconds()):'');
+    $('date').textContent=d.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long'})+(s.twelve?(h<12?' AM':' PM'):'');
+    $('shade').style.opacity=1-Number(isNight?s.night:s.day)/100;
+    var face=$('face'),x=Number(s[mode+'X']),y=Number(s[mode+'Y']);
+    face.style.left=x+'%';face.style.top=y+'%';face.style.transform='translate(-'+x+'%, -'+y+'%)';
+    face.style.color=s[mode+'Color'];face.style.fontFamily=fonts[s[mode+'Font']]||fonts.system;face.style.fontWeight=s[mode+'Weight'];
+    $('time').style.fontSize='min('+((s.seconds?12:18)*Number(s.size)/100)+'vw,'+(35*Number(s.size)/100)+'vh)';
+    $('dv').textContent=s.day+'%';$('nv').textContent=s.night+'%';
+    ['dayX','dayY','nightX','nightY'].forEach(function(k){$(k+'Value').textContent=s[k]+'%';});
+  }
+  try{var p=localStorage.getItem('clockPhoto');if(p)$('bg').style.backgroundImage='url('+p+')';}catch(e){}
+  setInterval(tick,500);tick();
+  $('gear').onclick=function(){$('panel').classList.add('open');$('panel').scrollTop=0;$('panel-title').focus();};
+  $('close').onclick=function(){$('panel').classList.remove('open');$('gear').focus();};
+  $('photo').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var c=document.createElement('canvas'),r=Math.min(1,1800/Math.max(im.width,im.height));c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);var photo=c.toDataURL('image/jpeg',.8);$('bg').style.backgroundImage='url('+photo+')';try{localStorage.setItem('clockPhoto',photo);}catch(e){$('status').textContent='写真の保存容量が不足しています。';}URL.revokeObjectURL(u);};im.onerror=function(){URL.revokeObjectURL(u);$('status').textContent='写真を読み込めませんでした。';};im.src=u;};
+  $('clear').onclick=function(){$('bg').style.backgroundImage='';$('photo').value='';try{localStorage.removeItem('clockPhoto');}catch(e){}};
+  var lock,wanted=false;
+  function wake(){if(!navigator.wakeLock){$('status').textContent='この環境では常時点灯APIが利用できません。設定で自動ロックを「なし」にしてください。';return;}navigator.wakeLock.request('screen').then(function(l){lock=l;$('status').textContent='常時点灯を要求しました。';}).catch(function(){$('status').textContent='この環境では常時点灯APIが利用できません。設定で自動ロックを「なし」にしてください。';});}
+  $('wake').onclick=function(){wanted=true;wake();};document.addEventListener('visibilitychange',function(){if(wanted&&document.visibilityState==='visible')wake();});
+})();
+</script>
+</body>
+</html>
