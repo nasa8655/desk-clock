@@ -10,11 +10,12 @@
 #bg,#shade{position:fixed;inset:0;pointer-events:none}#bg{background:linear-gradient(145deg,#263747,#080b10);background-size:cover;background-position:center}#shade{background:#000}
 #face{position:fixed;text-align:center;white-space:nowrap;text-shadow:0 2px 15px #0008}
 #time{font-size:min(18vw,35vh);line-height:1;font-variant-numeric:tabular-nums}#date{font-size:clamp(16px,3vw,30px);margin-bottom:15px}
-button,a{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:12px 18px;font:inherit;text-decoration:none}button{cursor:pointer}
-#gear{position:fixed;bottom:20px;right:20px}#music{position:fixed;bottom:20px;left:20px}
+button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:12px 18px;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.quickbar{position:fixed;z-index:2;bottom:max(16px,env(safe-area-inset-bottom));left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.quickbar button{background:#171a20b3;backdrop-filter:blur(12px);padding:10px 14px}.quickgroup{display:flex;gap:6px}.quickbar .selected{background:#f5f5f5;color:#1b1d22}.set-name{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){.quickbar{flex-wrap:wrap;justify-content:center}.quickbar button{font-size:14px;padding:9px 11px}.set-name{max-width:30vw}}
 #panel{display:none;position:fixed;z-index:10;inset:0;background:#0009;overflow:auto;padding:20px 0}
 #panel.open{display:flex;align-items:safe center;justify-content:center}
-.panel-inner{margin:auto;background:#20242b;color:white;border:1px solid #555;border-radius:20px;width:min(92vw,460px);padding:24px}
+.panel-inner{margin:auto;background:#20242b;color:white;border:1px solid #555;border-radius:20px;width:min(92vw,520px);padding:24px}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-top h2{margin:0}.panel-top button{white-space:nowrap}.row-buttons{display:flex;flex-wrap:wrap;gap:8px}.row-buttons button{flex:1}.hint{line-height:1.5}
 label{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:12px}input,select{max-width:55%;font:inherit}input[type=range]{width:45%}input[type=color]{width:64px;height:38px}small{color:#bbb}h2{margin-top:0}h3{margin:22px 0 6px}fieldset{border:1px solid #555;border-radius:14px;margin:18px 0;padding:0 14px 8px}legend{padding:0 6px}output{min-width:3em;text-align:right}
 </style>
 </head>
@@ -22,9 +23,10 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
 <div id="bg"></div>
 <main id="face"><div id="date"></div><div id="time"></div></main>
 <div id="shade"></div>
-<a id="music" href="music://">♫ Music</a><button id="gear" type="button" aria-label="時計設定">⚙</button>
+<nav class="quickbar" aria-label="時計の切り替え"><div class="quickgroup"><button id="nextProfile" type="button" aria-label="次の表示セットに切り替え">次のセット ›</button><button class="set-name" id="profileLabel" type="button" aria-label="表示セットの設定"></button></div><div class="quickgroup" aria-label="昼夜の切り替え"><button id="modeAuto" type="button">自動</button><button id="modeDay" type="button">昼</button><button id="modeNight" type="button">夜</button><button id="gear" type="button" aria-label="時計設定">⚙</button></div></nav>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
-<div class="panel-inner"><h2 id="panel-title" tabindex="-1">時計設定</h2>
+<div class="panel-inner"><div class="panel-top"><h2 id="panel-title" tabindex="-1">時計設定</h2><button id="closeTop" type="button">完了</button></div>
+<fieldset><legend>表示セット</legend><label>セットを選ぶ<select id="profileSelect"></select></label><label>セットの名前<input id="profileName" type="text" maxlength="30"></label><div class="row-buttons"><button id="addProfile" type="button">＋ 新しいセット</button><button id="deleteProfile" type="button">このセットを削除</button></div><p class="hint"><small>生活パターンごとに写真、時間、時計の見た目を保存できます。新しいセットは現在の時計設定を引き継ぎ、写真は別に選べます。最初のセットは削除できません。</small></p></fieldset>
 <fieldset><legend>昼間の背景</legend><label>写真を選ぶ<input id="dayPhoto" type="file" accept="image/*"></label><button id="dayClear" type="button">昼間の背景をリセット</button></fieldset>
 <fieldset><legend>夜間の背景</legend><label>写真を選ぶ<input id="nightPhoto" type="file" accept="image/*"></label><button id="nightClear" type="button">夜間の背景をリセット</button></fieldset>
 <p><small id="photoStatus" role="status">写真はこの端末に保存されます。高画質にするには写真を選び直してください。</small></p>
@@ -47,7 +49,7 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
 <label>左右位置 <output id="nightXValue"></output><input id="nightX" type="range" min="0" max="100"></label>
 <label>上下位置 <output id="nightYValue"></output><input id="nightY" type="range" min="0" max="100"></label>
 </fieldset>
-<p><small>時計は設定した時刻に昼間・夜間の表示へ自動で切り替わります。</small></p>
+<p><small>「自動」では設定した時刻に昼・夜が切り替わります。画面下のボタンで手動にも切り替えられます。</small></p>
 <button id="wake" type="button">常時点灯を有効化</button><p><small id="status">端末の自動ロックを「なし」にすると確実です。明るさは画面上の黒いフィルターで調整します。</small></p>
 <button id="close" type="button">閉じる</button></div></div>
 <script>
@@ -66,20 +68,25 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
   if(stored.nightColor===undefined && stored.red)stored.nightColor='#ff3333';
   // Enable seconds once for existing installations, then honor later user changes.
   if(!stored.secondsDefaultV2){stored.seconds=true;stored.secondsDefaultV2=true;}
-  var s=Object.assign({},defaults,stored);
+  var initialSettings=Object.assign({},defaults,stored),profileStoreKey='clockProfilesV1',profiles=[],activeId='original',s;
   var keys=Object.keys(defaults);
   var fonts={system:'-apple-system,BlinkMacSystemFont,sans-serif',rounded:'ui-rounded,"Hiragino Maru Gothic ProN",sans-serif',serif:'"Hiragino Mincho ProN",Georgia,serif',mono:'Menlo,monospace'};
-  function save(){try{localStorage.setItem('clockSettings',JSON.stringify(s));}catch(e){}}
+  try{var saved=JSON.parse(localStorage.getItem(profileStoreKey)||'null');if(saved&&Array.isArray(saved.profiles)&&saved.profiles.length){profiles=saved.profiles.filter(function(p){return p&&p.id&&p.settings;});activeId=saved.activeId;}}catch(e){}
+  if(!profiles.length){profiles=[{id:'original',name:'いつもの時計',settings:initialSettings,mode:'auto'}];activeId='original';}
+  if(!profiles.some(function(p){return p.id===activeId;}))activeId=profiles[0].id;
+  profiles.forEach(function(p){p.settings=Object.assign({},defaults,p.settings);if(['auto','day','night'].indexOf(p.mode)<0)p.mode='auto';});
+  function current(){return profiles.filter(function(p){return p.id===activeId;})[0];}
+  s=current().settings;
+  function save(){try{localStorage.setItem(profileStoreKey,JSON.stringify({profiles:profiles,activeId:activeId}));return true;}catch(e){$('photoStatus').textContent='設定を保存できませんでした。端末の空き容量やブラウザの保存設定を確認してください。';return false;}}
   save();
-  // A missing per-mode key falls back to the original shared photo. Empty means reset.
-  var photos={day:'',night:''},photoSequence={day:0,night:0},displayedPhoto=null;
+  // Existing photo keys belong only to the original profile; missing differs from reset.
+  var legacyPhotos={day:'',night:''},photoStates={},displayedPhoto=null;
   try{
     var legacyPhoto=localStorage.getItem('clockPhoto')||'';
-    ['day','night'].forEach(function(mode){var value=localStorage.getItem('clockPhoto_'+mode);photos[mode]=value===null?legacyPhoto:value;});
+    ['day','night'].forEach(function(mode){var value=localStorage.getItem('clockPhoto_'+mode);legacyPhotos[mode]=value===null?legacyPhoto:value;});
   }catch(e){$('photoStatus').textContent='写真の保存データを読み込めませんでした。';}
   // New selections are kept as original image files in IndexedDB. Old photos are
   // left untouched and remain the fallback until a new photo or reset is saved.
-  var photoUrls={day:'',night:''}, photoVersions={day:0,night:0}, photoQueues={day:Promise.resolve(),night:Promise.resolve()};
   var photoDB=new Promise(function(resolve,reject){
     if(!window.indexedDB){reject(new Error('unavailable'));return;}
     var req=indexedDB.open('deskClockPhotos',1);
@@ -88,37 +95,83 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
     req.onerror=function(){reject(req.error||new Error('open failed'));};
     req.onblocked=function(){reject(new Error('blocked'));};
   });
-  function setPhoto(mode,blob){
-    var old=photoUrls[mode],url=blob?URL.createObjectURL(blob):'';
-    photoUrls[mode]=url;photos[mode]=url;tick();
-    if(old)URL.revokeObjectURL(old);
-  }
-  function readPhoto(mode){
-    var version=photoVersions[mode];
+  function photoKey(id,mode){return id==='original'?mode:'profile:'+id+':'+mode;}
+  function photoState(id,mode){
+    var key=photoKey(id,mode);
+    if(photoStates[key])return photoStates[key];
+    var state={value:id==='original'?legacyPhotos[mode]:'',url:'',version:0,sequence:0,queue:Promise.resolve()};photoStates[key]=state;
+    var version=state.version;
     photoDB.then(function(db){return new Promise(function(resolve,reject){
-      var tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').get(mode);
+      var tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').get(key);
       req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};
     });}).then(function(value){
-      if(version===photoVersions[mode] && value!==undefined)setPhoto(mode,value);
+      if(version===state.version && value!==undefined)setPhoto(state,value);
     }).catch(function(){$('photoStatus').textContent='保存済みの高画質写真を読み込めませんでした。ブラウザの保存設定や空き容量を確認してください。';});
+    return state;
   }
-  function writePhoto(mode,value){
+  function setPhoto(state,blob){
+    var old=state.url,url=blob?URL.createObjectURL(blob):'';
+    state.url=url;state.value=url;tick();if(old)URL.revokeObjectURL(old);
+  }
+  function writePhoto(key,value,remove){
     return photoDB.then(function(db){return new Promise(function(resolve,reject){
       var tx=db.transaction('photos','readwrite');
-      tx.objectStore('photos').put(value,mode);
+      if(remove)tx.objectStore('photos').delete(key);else tx.objectStore('photos').put(value,key);
       tx.oncomplete=function(){resolve();};
       tx.onerror=function(){reject(tx.error||new Error('save failed'));};
       tx.onabort=function(){reject(tx.error||new Error('save aborted'));};
     });});
   }
-  ['day','night'].forEach(readPhoto);
   function updateControl(k){var el=$(k);if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k];}
   keys.forEach(function(k){var el=$(k);updateControl(k);el.addEventListener('input',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});el.addEventListener('change',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});});
+  function renderProfiles(){
+    var select=$('profileSelect');select.textContent='';
+    profiles.forEach(function(p){var option=document.createElement('option');option.value=p.id;option.textContent=p.name;select.appendChild(option);});
+    select.value=activeId;$('profileName').value=current().name;
+    var index=profiles.findIndex(function(p){return p.id===activeId;});
+    $('profileLabel').textContent=current().name+' '+(index+1)+'/'+profiles.length;
+    $('nextProfile').textContent=profiles.length===1?'＋ セット追加':'次のセット ›';
+    $('nextProfile').setAttribute('aria-label',profiles.length===1?'表示セットを追加':'次の表示セットへ。現在は'+current().name+'、'+(index+1)+' / '+profiles.length);
+    $('deleteProfile').disabled=activeId==='original'||profiles.length===1;
+    $('deleteProfile').style.opacity=$('deleteProfile').disabled?'.45':'1';
+  }
+  function activate(id){
+    if(!profiles.some(function(p){return p.id===id;}))return;
+    activeId=id;s=current().settings;keys.forEach(updateControl);renderProfiles();save();tick();
+  }
+  $('nextProfile').onclick=function(){
+    if(profiles.length===1){$('panel').classList.add('open');$('panel').scrollTop=0;$('addProfile').focus();return;}
+    var i=profiles.findIndex(function(p){return p.id===activeId;});activate(profiles[(i+1)%profiles.length].id);
+  };
+  $('profileSelect').onchange=function(){activate(this.value);};
+  $('profileName').onchange=function(){var old=current().name,name=this.value.trim();if(!name){this.value=old;return;}current().name=name;if(!save()){current().name=old;}renderProfiles();};
+  $('addProfile').onclick=function(){
+    var before=activeId,id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    var p={id:id,name:'セット '+(profiles.length+1),settings:Object.assign({},s),mode:'auto'};profiles.push(p);activeId=id;
+    if(!save()){profiles.pop();activeId=before;renderProfiles();return;}
+    s=p.settings;keys.forEach(updateControl);renderProfiles();tick();$('profileName').focus();$('profileName').select();
+  };
+  $('deleteProfile').onclick=function(){
+    if(activeId==='original'||profiles.length===1)return;
+    var removed=current(),index=profiles.indexOf(removed);
+    if(!window.confirm('「'+removed.name+'」とこのセットの写真を削除しますか？'))return;
+    profiles.splice(index,1);activeId=profiles[Math.max(0,index-1)].id;
+    if(!save()){profiles.splice(index,0,removed);activeId=removed.id;renderProfiles();return;}
+    ['day','night'].forEach(function(mode){var st=photoState(removed.id,mode),key=photoKey(removed.id,mode);++st.sequence;++st.version;st.queue=st.queue.catch(function(){}).then(function(){return writePhoto(key,null,true);}).then(function(){setPhoto(st,null);}).catch(function(){});});
+    s=current().settings;keys.forEach(updateControl);renderProfiles();tick();
+  };
+  ['auto','day','night'].forEach(function(mode){$('mode'+mode.charAt(0).toUpperCase()+mode.slice(1)).onclick=function(){current().mode=mode;save();tick();};});
+  renderProfiles();
   function minutes(t){var parts=String(t).split(':');return Number(parts[0])*60+Number(parts[1]);}
   function tick(){
     var d=new Date(),m=d.getHours()*60+d.getMinutes(),a=minutes(s.start),b=minutes(s.end);
-    var isNight=a<b?m>=a&&m<b:m>=a||m<b,mode=isNight?'night':'day',h=d.getHours();
-    if(displayedPhoto!==photos[mode]){displayedPhoto=photos[mode];$('bg').style.backgroundImage=displayedPhoto?'url('+displayedPhoto+')':'';}
+    var scheduledNight=a<b?m>=a&&m<b:m>=a||m<b,selection=current().mode;
+    var isNight=selection==='auto'?scheduledNight:selection==='night',mode=isNight?'night':'day',h=d.getHours();
+    var picture=photoState(activeId,mode).value;
+    if(displayedPhoto!==picture){displayedPhoto=picture;$('bg').style.backgroundImage=picture?'url('+picture+')':'';}
+    ['auto','day','night'].forEach(function(name){var button=$('mode'+name.charAt(0).toUpperCase()+name.slice(1)),on=selection===name;button.classList.toggle('selected',on);button.setAttribute('aria-pressed',on?'true':'false');});
+    $('modeAuto').textContent=selection==='auto'?'自動・'+(isNight?'夜':'昼'):'自動';
+    $('modeAuto').setAttribute('aria-label','自動切り替え、現在は'+(isNight?'夜':'昼'));
     var pad=function(n){return String(n).padStart(2,'0');};
     $('time').textContent=(s.twelve?(h%12||12):pad(h))+':'+pad(d.getMinutes())+(s.seconds?':'+pad(d.getSeconds()):'');
     $('date').textContent=d.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long'})+(s.twelve?(h<12?' AM':' PM'):'');
@@ -132,29 +185,31 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
   }
   setInterval(tick,500);tick();
   $('gear').onclick=function(){$('panel').classList.add('open');$('panel').scrollTop=0;$('panel-title').focus();};
-  $('close').onclick=function(){$('panel').classList.remove('open');$('gear').focus();};
+  $('profileLabel').onclick=$('gear').onclick;
+  function closePanel(){$('panel').classList.remove('open');$('gear').focus();}
+  $('close').onclick=closePanel;$('closeTop').onclick=closePanel;
   ['day','night'].forEach(function(mode){
     var name=mode==='day'?'昼間':'夜間';
     $(mode+'Photo').onchange=function(){
       var input=this,f=input.files[0];if(!f)return;
-      var sequence=++photoSequence[mode],im=new Image(),u=URL.createObjectURL(f);
+      var id=activeId,state=photoState(id,mode),key=photoKey(id,mode),sequence=++state.sequence,im=new Image(),u=URL.createObjectURL(f);
       im.onload=function(){
         URL.revokeObjectURL(u);input.value='';
-        photoQueues[mode]=photoQueues[mode].catch(function(){}).then(function(){
-          if(sequence!==photoSequence[mode])return;
-          return writePhoto(mode,f).then(function(){
-            ++photoVersions[mode];setPhoto(mode,f);$('photoStatus').textContent=name+'の写真を高画質で保存しました。';
+        state.queue=state.queue.catch(function(){}).then(function(){
+          if(sequence!==state.sequence)return;
+          return writePhoto(key,f).then(function(){
+            ++state.version;setPhoto(state,f);if(activeId===id)$('photoStatus').textContent=name+'の写真を高画質で保存しました。';
           });
-        }).catch(function(){if(sequence===photoSequence[mode])$('photoStatus').textContent='写真を保存できませんでした。端末の空き容量やブラウザの保存設定を確認してください。以前の写真はそのままです。';});
+        }).catch(function(){if(sequence===state.sequence&&activeId===id)$('photoStatus').textContent='写真を保存できませんでした。端末の空き容量やブラウザの保存設定を確認してください。以前の写真はそのままです。';});
       };
-      im.onerror=function(){URL.revokeObjectURL(u);input.value='';if(sequence===photoSequence[mode])$('photoStatus').textContent='写真を読み込めませんでした。別の写真をお試しください。';};im.src=u;
+      im.onerror=function(){URL.revokeObjectURL(u);input.value='';if(sequence===state.sequence&&activeId===id)$('photoStatus').textContent='写真を読み込めませんでした。別の写真をお試しください。';};im.src=u;
     };
     $(mode+'Clear').onclick=function(){
-      var sequence=++photoSequence[mode];$(mode+'Photo').value='';
-      photoQueues[mode]=photoQueues[mode].catch(function(){}).then(function(){
-        if(sequence!==photoSequence[mode])return;
-        return writePhoto(mode,null).then(function(){++photoVersions[mode];setPhoto(mode,null);$('photoStatus').textContent=name+'の背景をリセットしました。';});
-      }).catch(function(){if(sequence===photoSequence[mode])$('photoStatus').textContent='背景をリセットできませんでした。ブラウザの保存設定や空き容量を確認してください。';});
+      var id=activeId,state=photoState(id,mode),key=photoKey(id,mode),sequence=++state.sequence;$(mode+'Photo').value='';
+      state.queue=state.queue.catch(function(){}).then(function(){
+        if(sequence!==state.sequence)return;
+        return writePhoto(key,null).then(function(){++state.version;setPhoto(state,null);if(activeId===id)$('photoStatus').textContent=name+'の背景をリセットしました。';});
+      }).catch(function(){if(sequence===state.sequence&&activeId===id)$('photoStatus').textContent='背景をリセットできませんでした。ブラウザの保存設定や空き容量を確認してください。';});
     };
   });
   var lock,wanted=false;
