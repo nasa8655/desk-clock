@@ -10,13 +10,19 @@
 #bg,#shade{position:fixed;inset:0;pointer-events:none}#bg{background:linear-gradient(145deg,#263747,#080b10);background-size:cover;background-position:center}#shade{background:#000}
 #face{position:fixed;text-align:center;white-space:nowrap;text-shadow:0 2px 15px #0008}
 #time{font-size:min(18vw,35vh);line-height:1;font-variant-numeric:tabular-nums}#date{font-size:clamp(16px,3vw,30px);margin-bottom:15px}
-button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:12px 18px;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius:14px;padding:12px 18px;font:inherit;cursor:pointer}button:focus,input:focus,select:focus{outline:2px solid #a9c9ff;outline-offset:2px}
 .quickbar{position:fixed;z-index:2;bottom:max(16px,env(safe-area-inset-bottom));left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.quickbar button{background:#171a20b3;backdrop-filter:blur(12px);padding:10px 14px}.quickgroup{display:flex;gap:6px}.quickbar .selected{background:#f5f5f5;color:#1b1d22}.set-name{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:520px){.quickbar{flex-wrap:wrap;justify-content:center}.quickbar button{font-size:14px;padding:9px 11px}.set-name{max-width:30vw}}
-#panel{display:none;position:fixed;z-index:10;inset:0;background:#0009;overflow:auto;padding:20px 0}
-#panel.open{display:flex;align-items:safe center;justify-content:center}
-.panel-inner{margin:auto;background:#20242b;color:white;border:1px solid #555;border-radius:20px;width:min(92vw,520px);padding:24px}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-top h2{margin:0}.panel-top button{white-space:nowrap}.row-buttons{display:flex;flex-wrap:wrap;gap:8px}.row-buttons button{flex:1}.hint{line-height:1.5}
-label{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:12px}input,select{max-width:55%;font:inherit}input[type=range]{width:45%}input[type=color]{width:64px;height:38px}small{color:#bbb}h2{margin-top:0}h3{margin:22px 0 6px}fieldset{border:1px solid #555;border-radius:14px;margin:18px 0;padding:0 14px 8px}legend{padding:0 6px}output{min-width:3em;text-align:right}
+#panel{display:none;position:fixed;z-index:10;inset:0;background:#000a;padding:18px;}
+#panel.open{display:flex;align-items:center;justify-content:center}
+.panel-inner{margin:auto;background:#181d25;color:#f7f8fa;border:1px solid #4a5360;border-radius:24px;width:min(100%,680px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 80px #0008}
+.panel-header{position:sticky;top:0;z-index:2;background:#181d25;border-bottom:1px solid #414a56;border-radius:24px 24px 0 0;padding:20px 22px 0}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-top h2{font-size:24px;margin:0}.panel-top button{white-space:nowrap;background:#f4f6fa;color:#171b23;font-weight:600;min-height:44px}
+.panel-subtitle{font-size:14px;color:#b9c3cf;margin:6px 0 14px;line-height:1.4;overflow-wrap:anywhere}.panel-subtitle strong{color:#fff}.global-status:not(:empty){margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#333d4a;color:#fff;line-height:1.5;font-size:14px}
+.settings-nav{display:flex;overflow-x:auto;gap:6px;margin:0 -2px;scrollbar-width:none}.settings-nav::-webkit-scrollbar{display:none}.settings-nav button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 13px;background:transparent;color:#b9c3cf;min-height:48px}.settings-nav button.selected{color:#fff;border-bottom-color:#a9c9ff;font-weight:700}
+.settings-content{padding:8px 22px 24px}.settings-section[hidden]{display:none}.section-heading{font-size:21px;margin:14px 0 4px}.section-note,.hint{color:#b9c3cf;line-height:1.55;font-size:14px}.section-note{margin:0 0 18px}.row-buttons{display:flex;flex-wrap:wrap;gap:10px}.row-buttons button{flex:1;min-width:170px}.primary-action{background:#dce9ff;color:#18253a;font-weight:700}.danger-action{color:#ffc5c5}
+.settings-content label{display:flex;justify-content:space-between;align-items:center;margin:0;padding:13px 0;gap:12px;min-height:58px}.settings-content label+label{border-top:1px solid #353e4a}.settings-content input,.settings-content select{max-width:58%;font:inherit;color:#fff;accent-color:#a9c9ff}.settings-content input[type=text],.settings-content input[type=time],.settings-content select{background:#2c3541;border:1px solid #596777;border-radius:10px;padding:9px 10px;min-height:44px}.settings-content input[type=range]{width:43%;min-height:40px}.settings-content input[type=checkbox]{width:24px;height:24px}.settings-content input[type=color]{width:64px;height:44px;background:transparent;border:0}.settings-content button{min-height:44px}.settings-content small{color:#b9c3cf}.settings-content fieldset{border:1px solid #46515e;border-radius:16px;margin:14px 0;padding:3px 16px 14px;min-width:0}.settings-content legend{padding:0 6px;font-weight:700}.settings-content output{min-width:3em;text-align:right;color:#dce9ff}.full-width{width:100%}.photo-actions{display:flex;flex-wrap:wrap;gap:10px}.settings-content .photo-pick{position:relative;display:inline-flex;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#dce9ff;color:#18253a;font-weight:700;overflow:hidden;cursor:pointer}.photo-pick input[type=file]{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer}.photo-pick:focus-within{outline:2px solid #a9c9ff;outline-offset:2px}.photo-info{font-size:14px;color:#c9d5e3;margin:8px 0 12px}.global-status:not(:empty){margin-bottom:12px}
+@media(max-width:520px){#panel{padding:0}.panel-inner{height:100%;max-height:100%;border:0;border-radius:0}.panel-header{padding:16px 16px 0;border-radius:0}.settings-content{padding:8px 16px 24px}.settings-content label{gap:8px}.row-buttons button{min-width:100%}}
 </style>
 </head>
 <body>
@@ -25,33 +31,36 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
 <div id="shade"></div>
 <nav class="quickbar" aria-label="時計の切り替え"><div class="quickgroup"><button id="nextProfile" type="button" aria-label="次の表示セットに切り替え">次のセット ›</button><button class="set-name" id="profileLabel" type="button" aria-label="表示セットの設定"></button></div><div class="quickgroup" aria-label="昼夜の切り替え"><button id="modeAuto" type="button">自動</button><button id="modeDay" type="button">昼</button><button id="modeNight" type="button">夜</button><button id="gear" type="button" aria-label="時計設定">⚙</button></div></nav>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
-<div class="panel-inner"><div class="panel-top"><h2 id="panel-title" tabindex="-1">時計設定</h2><button id="closeTop" type="button">完了</button></div>
-<fieldset><legend>表示セット</legend><label>セットを選ぶ<select id="profileSelect"></select></label><label>セットの名前<input id="profileName" type="text" maxlength="30"></label><div class="row-buttons"><button id="addProfile" type="button">＋ 新しいセット</button><button id="deleteProfile" type="button">このセットを削除</button></div><p class="hint"><small>生活パターンごとに写真、時間、時計の見た目を保存できます。新しいセットは現在の時計設定を引き継ぎ、写真は別に選べます。最初のセットは削除できません。</small></p></fieldset>
-<fieldset><legend>昼間の背景</legend><label>写真を選ぶ<input id="dayPhoto" type="file" accept="image/*"></label><button id="dayClear" type="button">昼間の背景をリセット</button></fieldset>
-<fieldset><legend>夜間の背景</legend><label>写真を選ぶ<input id="nightPhoto" type="file" accept="image/*"></label><button id="nightClear" type="button">夜間の背景をリセット</button></fieldset>
-<p><small id="photoStatus" role="status">写真はこの端末に保存されます。高画質にするには写真を選び直してください。</small></p>
-<label>昼間の明るさ <output id="dv"></output><input id="day" type="range" min="0" max="100"></label>
-<label>夜間の明るさ <output id="nv"></output><input id="night" type="range" min="0" max="100"></label>
-<label>夜間開始<input id="start" type="time"></label><label>夜間終了<input id="end" type="time"></label>
+<div class="panel-inner" id="settingsScroller"><div class="panel-header"><div class="panel-top"><h2 id="panel-title" tabindex="-1">時計設定</h2><button id="closeTop" type="button">完了</button></div><p class="panel-subtitle">編集中：<strong id="editingProfile"></strong>　・　変更は自動で保存</p><nav class="settings-nav" aria-label="設定の項目"><button type="button" id="sectionProfilesButton" aria-controls="sectionProfiles">表示セット</button><button type="button" id="sectionPhotosButton" aria-controls="sectionPhotos">背景写真</button><button type="button" id="sectionScheduleButton" aria-controls="sectionSchedule">時間・明るさ</button><button type="button" id="sectionClockButton" aria-controls="sectionClock">時計の見た目</button></nav><p class="global-status" id="photoStatus" role="status" aria-live="polite"></p></div>
+<div class="settings-content"><section class="settings-section" id="sectionProfiles" aria-labelledby="sectionProfilesTitle"><h3 class="section-heading" id="sectionProfilesTitle">表示セット</h3><p class="section-note">生活パターンに合わせて、写真や時計の設定をまとめて切り替えられます。</p>
+<fieldset><legend>セットの管理</legend><label>セットを選ぶ<select id="profileSelect"></select></label><label>セットの名前<input id="profileName" type="text" maxlength="30"></label><div class="row-buttons"><button class="primary-action" id="addProfile" type="button">＋ 新しいセット</button><button class="danger-action" id="deleteProfile" type="button">このセットを削除</button></div><p class="hint"><small>新しいセットは現在の時計設定を引き継ぎます。写真は別に選べます。最初のセットは削除できません。</small></p></fieldset></section>
+<section class="settings-section" id="sectionPhotos" aria-labelledby="sectionPhotosTitle" hidden><h3 class="section-heading" id="sectionPhotosTitle">背景写真</h3><p class="section-note">昼と夜で別々の写真を選べます。</p>
+<fieldset><legend>昼間の背景</legend><p class="photo-info" id="dayPhotoInfo">写真を確認中…</p><div class="photo-actions"><label class="photo-pick">写真を選ぶ／変更<input id="dayPhoto" aria-label="昼間の写真を選ぶ／変更" aria-describedby="dayPhotoInfo" type="file" accept="image/*"></label><button id="dayClear" type="button">背景をリセット</button></div></fieldset>
+<fieldset><legend>夜間の背景</legend><p class="photo-info" id="nightPhotoInfo">写真を確認中…</p><div class="photo-actions"><label class="photo-pick">写真を選ぶ／変更<input id="nightPhoto" aria-label="夜間の写真を選ぶ／変更" aria-describedby="nightPhotoInfo" type="file" accept="image/*"></label><button id="nightClear" type="button">背景をリセット</button></div></fieldset>
+<p class="hint">写真はこの端末に保存されます。以前の写真を高画質にするには選び直してください。</p></section>
+<section class="settings-section" id="sectionSchedule" aria-labelledby="sectionScheduleTitle" hidden><h3 class="section-heading" id="sectionScheduleTitle">時間・明るさ</h3><p class="section-note">「自動」のとき、設定した時間に昼と夜が切り替わります。</p><fieldset><legend>画面の明るさ</legend>
+<label>昼間の明るさ <output id="dv"></output><input id="day" aria-label="昼間の明るさ" type="range" min="0" max="100"></label>
+<label>夜間の明るさ <output id="nv"></output><input id="night" aria-label="夜間の明るさ" type="range" min="0" max="100"></label>
+<p class="hint">画面に黒いフィルターを重ねて暗くします。本体の明るさは変わりません。</p></fieldset><fieldset><legend>夜間の時間</legend><label>夜間開始<input id="start" type="time"></label><label>夜間終了<input id="end" type="time"></label></fieldset>
+<fieldset><legend>常時点灯</legend><p class="hint">画面が消えないよう、端末に常時点灯を要求します。</p><button id="wake" type="button">常時点灯を有効化</button><p class="hint"><small id="status">利用できない場合は、端末の自動ロックを「なし」にしてください。</small></p></fieldset></section>
+<section class="settings-section" id="sectionClock" aria-labelledby="sectionClockTitle" hidden><h3 class="section-heading" id="sectionClockTitle">時計の見た目</h3><p class="section-note">大きさと表示形式、昼と夜それぞれのデザインを設定できます。</p><fieldset><legend>共通の表示</legend>
 <label>秒を表示<input id="seconds" type="checkbox"></label><label>12時間表示<input id="twelve" type="checkbox"></label>
-<label>時計の大きさ<input id="size" type="range" min="50" max="140"></label>
+<label>時計の大きさ <output id="sizeValue"></output><input id="size" aria-label="時計の大きさ" type="range" min="50" max="140"></label></fieldset>
 <fieldset><legend>昼間の時計</legend>
 <label>フォント<select id="dayFont"><option value="system">標準</option><option value="rounded">丸ゴシック</option><option value="serif">明朝</option><option value="mono">等幅</option></select></label>
 <label>太さ<select id="dayWeight"><option value="200">細い</option><option value="400">標準</option><option value="600">やや太い</option><option value="700">太い</option><option value="900">極太</option></select></label>
 <label>色<input id="dayColor" type="color"></label>
-<label>左右位置 <output id="dayXValue"></output><input id="dayX" type="range" min="0" max="100"></label>
-<label>上下位置 <output id="dayYValue"></output><input id="dayY" type="range" min="0" max="100"></label>
+<label>左右位置 <output id="dayXValue"></output><input id="dayX" aria-label="昼間の時計の左右位置" type="range" min="0" max="100"></label>
+<label>上下位置 <output id="dayYValue"></output><input id="dayY" aria-label="昼間の時計の上下位置" type="range" min="0" max="100"></label>
 </fieldset>
 <fieldset><legend>夜間の時計</legend>
 <label>フォント<select id="nightFont"><option value="system">標準</option><option value="rounded">丸ゴシック</option><option value="serif">明朝</option><option value="mono">等幅</option></select></label>
 <label>太さ<select id="nightWeight"><option value="200">細い</option><option value="400">標準</option><option value="600">やや太い</option><option value="700">太い</option><option value="900">極太</option></select></label>
 <label>色<input id="nightColor" type="color"></label>
-<label>左右位置 <output id="nightXValue"></output><input id="nightX" type="range" min="0" max="100"></label>
-<label>上下位置 <output id="nightYValue"></output><input id="nightY" type="range" min="0" max="100"></label>
+<label>左右位置 <output id="nightXValue"></output><input id="nightX" aria-label="夜間の時計の左右位置" type="range" min="0" max="100"></label>
+<label>上下位置 <output id="nightYValue"></output><input id="nightY" aria-label="夜間の時計の上下位置" type="range" min="0" max="100"></label>
 </fieldset>
-<p><small>「自動」では設定した時刻に昼・夜が切り替わります。画面下のボタンで手動にも切り替えられます。</small></p>
-<button id="wake" type="button">常時点灯を有効化</button><p><small id="status">端末の自動ロックを「なし」にすると確実です。明るさは画面上の黒いフィルターで調整します。</small></p>
-<button id="close" type="button">閉じる</button></div></div>
+</section><button id="close" class="full-width" type="button">設定を閉じる</button></div></div></div>
 <script>
 (function(){
   'use strict';
@@ -77,7 +86,8 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
   profiles.forEach(function(p){p.settings=Object.assign({},defaults,p.settings);if(['auto','day','night'].indexOf(p.mode)<0)p.mode='auto';});
   function current(){return profiles.filter(function(p){return p.id===activeId;})[0];}
   s=current().settings;
-  function save(){try{localStorage.setItem(profileStoreKey,JSON.stringify({profiles:profiles,activeId:activeId}));return true;}catch(e){$('photoStatus').textContent='設定を保存できませんでした。端末の空き容量やブラウザの保存設定を確認してください。';return false;}}
+  var settingsSaveFailed=false;
+  function save(){try{localStorage.setItem(profileStoreKey,JSON.stringify({profiles:profiles,activeId:activeId}));if(settingsSaveFailed){$('photoStatus').textContent='設定を保存しました。';settingsSaveFailed=false;}return true;}catch(e){settingsSaveFailed=true;$('photoStatus').textContent='設定を保存できませんでした。端末の空き容量やブラウザの保存設定を確認してください。';return false;}}
   save();
   // Existing photo keys belong only to the original profile; missing differs from reset.
   var legacyPhotos={day:'',night:''},photoStates={},displayedPhoto=null;
@@ -99,20 +109,21 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
   function photoState(id,mode){
     var key=photoKey(id,mode);
     if(photoStates[key])return photoStates[key];
-    var state={value:id==='original'?legacyPhotos[mode]:'',url:'',version:0,sequence:0,queue:Promise.resolve()};photoStates[key]=state;
+    var state={value:id==='original'?legacyPhotos[mode]:'',url:'',version:0,sequence:0,loaded:false,failed:false,queue:Promise.resolve()};photoStates[key]=state;
     var version=state.version;
     photoDB.then(function(db){return new Promise(function(resolve,reject){
       var tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').get(key);
       req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};
     });}).then(function(value){
-      if(version===state.version && value!==undefined)setPhoto(state,value);
-    }).catch(function(){$('photoStatus').textContent='保存済みの高画質写真を読み込めませんでした。ブラウザの保存設定や空き容量を確認してください。';});
+      state.loaded=true;if(version===state.version && value!==undefined)setPhoto(state,value);else updatePhotoLabels();
+    }).catch(function(){state.loaded=true;state.failed=true;updatePhotoLabels();$('photoStatus').textContent='保存済みの高画質写真を読み込めませんでした。ブラウザの保存設定や空き容量を確認してください。';});
     return state;
   }
   function setPhoto(state,blob){
     var old=state.url,url=blob?URL.createObjectURL(blob):'';
-    state.url=url;state.value=url;tick();if(old)URL.revokeObjectURL(old);
+    state.url=url;state.value=url;state.loaded=true;state.failed=false;tick();if(old)URL.revokeObjectURL(old);
   }
+  function updatePhotoLabels(){['day','night'].forEach(function(mode){var state=photoState(activeId,mode);$(mode+'PhotoInfo').textContent=!state.loaded?'写真を確認中…':state.failed?'写真の保存状態を確認できません':state.value?'写真を設定済み':'写真は設定されていません';});}
   function writePhoto(key,value,remove){
     return photoDB.then(function(db){return new Promise(function(resolve,reject){
       var tx=db.transaction('photos','readwrite');
@@ -124,10 +135,18 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
   }
   function updateControl(k){var el=$(k);if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k];}
   keys.forEach(function(k){var el=$(k);updateControl(k);el.addEventListener('input',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});el.addEventListener('change',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});});
+  var sections=['Profiles','Photos','Schedule','Clock'],panelOpener=null;
+  function showSection(name){
+    sections.forEach(function(section){var selected=section===name,button=$('section'+section+'Button');$('section'+section).hidden=!selected;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',selected?'true':'false');});
+    $('settingsScroller').scrollTop=0;
+  }
+  sections.forEach(function(section){$('section'+section+'Button').onclick=function(){showSection(section);};});
+  showSection('Profiles');
+  function openPanel(opener,focusTarget){panelOpener=opener;showSection('Profiles');$('panel').classList.add('open');$(focusTarget||'panel-title').focus();}
   function renderProfiles(){
     var select=$('profileSelect');select.textContent='';
     profiles.forEach(function(p){var option=document.createElement('option');option.value=p.id;option.textContent=p.name;select.appendChild(option);});
-    select.value=activeId;$('profileName').value=current().name;
+    select.value=activeId;$('profileName').value=current().name;$('editingProfile').textContent=current().name;
     var index=profiles.findIndex(function(p){return p.id===activeId;});
     $('profileLabel').textContent=current().name+' '+(index+1)+'/'+profiles.length;
     $('nextProfile').textContent=profiles.length===1?'＋ セット追加':'次のセット ›';
@@ -140,7 +159,7 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
     activeId=id;s=current().settings;keys.forEach(updateControl);renderProfiles();save();tick();
   }
   $('nextProfile').onclick=function(){
-    if(profiles.length===1){$('panel').classList.add('open');$('panel').scrollTop=0;$('addProfile').focus();return;}
+    if(profiles.length===1){openPanel($('nextProfile'),'addProfile');return;}
     var i=profiles.findIndex(function(p){return p.id===activeId;});activate(profiles[(i+1)%profiles.length].id);
   };
   $('profileSelect').onchange=function(){activate(this.value);};
@@ -180,14 +199,25 @@ label{display:flex;justify-content:space-between;align-items:center;margin:15px 
     face.style.left=x+'%';face.style.top=y+'%';face.style.transform='translate(-'+x+'%, -'+y+'%)';
     face.style.color=s[mode+'Color'];face.style.fontFamily=fonts[s[mode+'Font']]||fonts.system;face.style.fontWeight=s[mode+'Weight'];
     $('time').style.fontSize='min('+((s.seconds?12:18)*Number(s.size)/100)+'vw,'+(35*Number(s.size)/100)+'vh)';
-    $('dv').textContent=s.day+'%';$('nv').textContent=s.night+'%';
+    $('dv').textContent=s.day+'%';$('nv').textContent=s.night+'%';$('sizeValue').textContent=s.size+'%';updatePhotoLabels();
     ['dayX','dayY','nightX','nightY'].forEach(function(k){$(k+'Value').textContent=s[k]+'%';});
   }
   setInterval(tick,500);tick();
-  $('gear').onclick=function(){$('panel').classList.add('open');$('panel').scrollTop=0;$('panel-title').focus();};
-  $('profileLabel').onclick=$('gear').onclick;
-  function closePanel(){$('panel').classList.remove('open');$('gear').focus();}
+  $('gear').onclick=function(){openPanel($('gear'));};
+  $('profileLabel').onclick=function(){openPanel($('profileLabel'));};
+  function closePanel(){$('panel').classList.remove('open');(panelOpener||$('gear')).focus();}
   $('close').onclick=closePanel;$('closeTop').onclick=closePanel;
+  document.addEventListener('keydown',function(event){
+    var panel=$('panel');if(!panel.classList.contains('open'))return;
+    if(event.key==='Escape'){event.preventDefault();closePanel();return;}
+    if(event.key==='Tab'){
+      var nodes=Array.prototype.filter.call(panel.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex="0"]'),function(el){return el.getClientRects().length>0;});
+      if(!nodes.length)return;
+      var first=nodes[0],last=nodes[nodes.length-1],active=document.activeElement;
+      if(event.shiftKey&&(active===first||!panel.contains(active))){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&(active===last||!panel.contains(active))){event.preventDefault();first.focus();}
+    }
+  });
   ['day','night'].forEach(function(mode){
     var name=mode==='day'?'昼間':'夜間';
     $(mode+'Photo').onchange=function(){
