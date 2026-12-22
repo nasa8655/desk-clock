@@ -23,13 +23,23 @@ button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius
 .settings-content{padding:8px 22px 24px}.settings-section[hidden]{display:none}.section-heading{font-size:21px;margin:14px 0 4px}.section-note,.hint{color:#b9c3cf;line-height:1.55;font-size:14px}.section-note{margin:0 0 18px}.row-buttons{display:flex;flex-wrap:wrap;gap:10px}.row-buttons button{flex:1;min-width:170px}.primary-action{background:#dce9ff;color:#18253a;font-weight:700}.danger-action{color:#ffc5c5}
 .settings-content label{display:flex;justify-content:space-between;align-items:center;margin:0;padding:13px 0;gap:12px;min-height:58px}.settings-content label+label{border-top:1px solid #353e4a}.settings-content input,.settings-content select{max-width:58%;font:inherit;color:#fff;accent-color:#a9c9ff}.settings-content input[type=text],.settings-content input[type=time],.settings-content select{background:#2c3541;border:1px solid #596777;border-radius:10px;padding:9px 10px;min-height:44px}.settings-content input[type=range]{width:43%;min-height:40px}.settings-content input[type=checkbox]{width:24px;height:24px}.settings-content input[type=color]{width:64px;height:44px;background:transparent;border:0}.settings-content button{min-height:44px}.settings-content small{color:#b9c3cf}.settings-content fieldset{border:1px solid #46515e;border-radius:16px;margin:14px 0;padding:3px 16px 14px;min-width:0}.settings-content legend{padding:0 6px;font-weight:700}.settings-content output{min-width:3em;text-align:right;color:#dce9ff}.full-width{width:100%}.photo-actions{display:flex;flex-wrap:wrap;gap:10px}.settings-content .photo-pick{position:relative;display:inline-flex;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:#dce9ff;color:#18253a;font-weight:700;overflow:hidden;cursor:pointer}.photo-pick input[type=file]{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;cursor:pointer}.photo-pick:focus-within{outline:2px solid #a9c9ff;outline-offset:2px}.photo-info{font-size:14px;color:#c9d5e3;margin:8px 0 12px}.global-status:not(:empty){margin-bottom:12px}
 @media(max-width:520px){#panel{padding:0}.panel-inner{height:100%;max-height:100%;border:0;border-radius:0}.panel-header{padding:16px 16px 0;border-radius:0}.settings-content{padding:8px 16px 24px}.settings-content label{gap:8px}.row-buttons button{min-width:100%}}
+/* Wallpaper-style picker. Adjacent cards remain visible as a swipe cue. */
+#gallery{display:none;position:fixed;z-index:20;inset:0;background:#090a0d;color:#fff;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom));overflow:hidden;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#gallery.open{display:flex} .gallery-head{width:min(90%,680px);display:flex;align-items:center;justify-content:space-between;gap:12px}.gallery-head h2{font-size:19px;margin:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gallery-head button{min-height:44px}.gallery-stage{width:100%;height:min(60vh,560px);position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
+.wall-card{position:absolute;top:50%;left:50%;width:min(55vw,370px);height:min(58vh,540px);border:2px solid #ffffff25;border-radius:28px;background:#161d27;overflow:hidden;padding:0;box-shadow:0 10px 28px #0008;transform:translate(-50%,-50%);transition:transform .25s ease,opacity .25s ease}.wall-card.side-left{transform:translate(-160%,-50%) scale(.88);opacity:.65}.wall-card.side-right{transform:translate(60%,-50%) scale(.88);opacity:.65}.wall-card[hidden]{display:none}.wall-image,.wall-dim{position:absolute;inset:0;pointer-events:none}.wall-image{background:linear-gradient(145deg,#263747,#080b10);background-size:cover;background-position:center}.wall-dim{background:#000}.wall-face{position:absolute;text-align:center;white-space:nowrap;text-shadow:0 2px 8px #0008;line-height:1.1;pointer-events:none}.wall-date,.wall-time{display:block}.wall-date{font-size:.24em;margin-bottom:.35em}.wall-time{font-variant-numeric:tabular-nums}.gallery-arrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 8px;pointer-events:none}.gallery-arrows button{pointer-events:auto;border-radius:50%;width:44px;height:44px;padding:0;background:#20242bcc;font-size:26px}.gallery-arrows button:disabled{opacity:.3}.gallery-dots{display:flex;align-items:center;justify-content:center;gap:8px;max-width:90vw;overflow:auto;min-height:20px}.gallery-dots span{width:7px;height:7px;background:#666;border-radius:50%;flex:none}.gallery-dots span.active{background:white;width:9px;height:9px}.gallery-actions{display:flex;align-items:center;justify-content:center;gap:10px;width:min(92%,560px)}.gallery-actions button{min-height:48px}.gallery-actions .use{background:#f5f7fa;color:#171a20;font-weight:700;flex:1}.gallery-actions .customize{flex:1}.gallery-actions .add{width:50px;padding:0;font-size:26px}.gallery-hint{font-size:13px;color:#b9c3cf;margin:0;text-align:center}.gallery-stage:focus{outline:2px solid #a9c9ff;outline-offset:-3px}
+@media(max-width:520px){#gallery{gap:10px}.gallery-stage{height:min(58vh,500px)}.wall-card{width:min(68vw,320px);height:min(56vh,480px)}.gallery-actions{gap:6px}.gallery-actions button{font-size:14px;padding:10px}.gallery-actions .add{flex:none;width:46px}}
 </style>
 </head>
 <body>
 <div id="bg"></div>
 <main id="face"><div id="date"></div><div id="time"></div></main>
 <div id="shade"></div>
-<nav class="quickbar" aria-label="時計の切り替え"><div class="quickgroup"><button id="nextProfile" type="button" aria-label="次の表示セットに切り替え">次のセット ›</button><button class="set-name" id="profileLabel" type="button" aria-label="表示セットの設定"></button></div><div class="quickgroup" aria-label="昼夜の切り替え"><button id="modeAuto" type="button">自動</button><button id="modeDay" type="button">昼</button><button id="modeNight" type="button">夜</button><button id="gear" type="button" aria-label="時計設定">⚙</button></div></nav>
+<nav class="quickbar" aria-label="時計の切り替え"><div class="quickgroup"><button class="set-name" id="profileLabel" type="button" aria-label="表示セットを選ぶ"></button></div><div class="quickgroup" aria-label="昼夜の切り替え"><button id="modeCycle" type="button">自動・昼</button><button id="gear" type="button" aria-label="時計設定">⚙</button></div></nav>
+<div id="gallery" role="dialog" aria-modal="true" aria-labelledby="galleryName"><div class="gallery-head"><button id="galleryClose" type="button">閉じる</button><h2 id="galleryName"></h2><span aria-hidden="true" style="width:70px"></span></div><div id="galleryStage" class="gallery-stage" tabindex="0" aria-label="表示セット。左右にスワイプまたは矢印ボタンで切り替え">
+<button type="button" class="wall-card side-left" id="wallPrev" aria-label="前のセット"><span class="wall-image"></span><span class="wall-face"><span class="wall-date"></span><span class="wall-time"></span></span><span class="wall-dim"></span></button>
+<div class="wall-card" id="wallCurrent" aria-label="選択中のプレビュー"><span class="wall-image"></span><span class="wall-face"><span class="wall-date"></span><span class="wall-time"></span></span><span class="wall-dim"></span></div>
+<button type="button" class="wall-card side-right" id="wallNext" aria-label="次のセット"><span class="wall-image"></span><span class="wall-face"><span class="wall-date"></span><span class="wall-time"></span></span><span class="wall-dim"></span></button>
+<div class="gallery-arrows"><button id="galleryPrev" type="button" aria-label="前のセット">‹</button><button id="galleryNext" type="button" aria-label="次のセット">›</button></div></div><div id="galleryDots" class="gallery-dots" aria-hidden="true"></div><p class="gallery-hint" id="galleryCount"></p><div class="gallery-actions"><button class="use" id="galleryUse" type="button">このセットを使う</button><button class="customize" id="galleryCustomize" type="button">カスタマイズ</button><button class="add" id="galleryAdd" type="button" aria-label="新しいセットを追加">＋</button></div></div>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
 <div class="panel-inner" id="settingsScroller"><div class="panel-header"><div class="panel-top"><h2 id="panel-title" tabindex="-1">時計設定</h2><button id="closeTop" type="button">完了</button></div><p class="panel-subtitle">編集中：<strong id="editingProfile"></strong>　・　変更は自動で保存</p><nav class="settings-nav" aria-label="設定の項目"><button type="button" id="sectionProfilesButton" aria-controls="sectionProfiles">表示セット</button><button type="button" id="sectionPhotosButton" aria-controls="sectionPhotos">背景写真</button><button type="button" id="sectionScheduleButton" aria-controls="sectionSchedule">時間・明るさ</button><button type="button" id="sectionClockButton" aria-controls="sectionClock">時計の見た目</button></nav><p class="global-status" id="photoStatus" role="status" aria-live="polite"></p></div>
 <div class="settings-content"><section class="settings-section" id="sectionProfiles" aria-labelledby="sectionProfilesTitle"><h3 class="section-heading" id="sectionProfilesTitle">表示セット</h3><p class="section-note">生活パターンに合わせて、写真や時計の設定をまとめて切り替えられます。</p>
@@ -135,22 +145,21 @@ button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius
   }
   function updateControl(k){var el=$(k);if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k];}
   keys.forEach(function(k){var el=$(k);updateControl(k);el.addEventListener('input',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});el.addEventListener('change',function(){s[k]=el.type==='checkbox'?el.checked:el.value;save();tick();});});
-  var sections=['Profiles','Photos','Schedule','Clock'],panelOpener=null;
+  var sections=['Profiles','Photos','Schedule','Clock'],panelOpener=null,panelReturnToGallery=false;
   function showSection(name){
     sections.forEach(function(section){var selected=section===name,button=$('section'+section+'Button');$('section'+section).hidden=!selected;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',selected?'true':'false');});
     $('settingsScroller').scrollTop=0;
   }
   sections.forEach(function(section){$('section'+section+'Button').onclick=function(){showSection(section);};});
   showSection('Profiles');
-  function openPanel(opener,focusTarget){panelOpener=opener;showSection('Profiles');$('panel').classList.add('open');$(focusTarget||'panel-title').focus();}
+  function openPanel(opener,focusTarget,returnToGallery){panelOpener=opener;panelReturnToGallery=!!returnToGallery;showSection('Profiles');$('panel').classList.add('open');$(focusTarget||'panel-title').focus();}
   function renderProfiles(){
     var select=$('profileSelect');select.textContent='';
     profiles.forEach(function(p){var option=document.createElement('option');option.value=p.id;option.textContent=p.name;select.appendChild(option);});
     select.value=activeId;$('profileName').value=current().name;$('editingProfile').textContent=current().name;
     var index=profiles.findIndex(function(p){return p.id===activeId;});
-    $('profileLabel').textContent=current().name+' '+(index+1)+'/'+profiles.length;
-    $('nextProfile').textContent=profiles.length===1?'＋ セット追加':'次のセット ›';
-    $('nextProfile').setAttribute('aria-label',profiles.length===1?'表示セットを追加':'次の表示セットへ。現在は'+current().name+'、'+(index+1)+' / '+profiles.length);
+    $('profileLabel').textContent='セット · '+current().name;
+    $('profileLabel').setAttribute('aria-label','表示セットを選ぶ。現在は'+current().name+'、'+(index+1)+' / '+profiles.length);
     $('deleteProfile').disabled=activeId==='original'||profiles.length===1;
     $('deleteProfile').style.opacity=$('deleteProfile').disabled?'.45':'1';
   }
@@ -158,10 +167,6 @@ button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius
     if(!profiles.some(function(p){return p.id===id;}))return;
     activeId=id;s=current().settings;keys.forEach(updateControl);renderProfiles();save();tick();
   }
-  $('nextProfile').onclick=function(){
-    if(profiles.length===1){openPanel($('nextProfile'),'addProfile');return;}
-    var i=profiles.findIndex(function(p){return p.id===activeId;});activate(profiles[(i+1)%profiles.length].id);
-  };
   $('profileSelect').onchange=function(){activate(this.value);};
   $('profileName').onchange=function(){var old=current().name,name=this.value.trim();if(!name){this.value=old;return;}current().name=name;if(!save()){current().name=old;}renderProfiles();};
   $('addProfile').onclick=function(){
@@ -179,18 +184,46 @@ button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius
     ['day','night'].forEach(function(mode){var st=photoState(removed.id,mode),key=photoKey(removed.id,mode);++st.sequence;++st.version;st.queue=st.queue.catch(function(){}).then(function(){return writePhoto(key,null,true);}).then(function(){setPhoto(st,null);}).catch(function(){});});
     s=current().settings;keys.forEach(updateControl);renderProfiles();tick();
   };
-  ['auto','day','night'].forEach(function(mode){$('mode'+mode.charAt(0).toUpperCase()+mode.slice(1)).onclick=function(){current().mode=mode;save();tick();};});
+  $('modeCycle').onclick=function(){var order=['auto','day','night'],i=order.indexOf(current().mode);current().mode=order[(i+1)%order.length];save();tick();};
   renderProfiles();
   function minutes(t){var parts=String(t).split(':');return Number(parts[0])*60+Number(parts[1]);}
+  function nightFor(profile,d){var m=d.getHours()*60+d.getMinutes(),a=minutes(profile.settings.start),b=minutes(profile.settings.end),scheduled=a<b?m>=a&&m<b:m>=a||m<b;return profile.mode==='auto'?scheduled:profile.mode==='night';}
+  var galleryIndex=0,touchStartX=null,touchStartY=null,suppressSwipeClickUntil=0;
+  function openGallery(){galleryIndex=Math.max(0,profiles.findIndex(function(p){return p.id===activeId;}));$('gallery').classList.add('open');renderGallery();$('galleryClose').focus();}
+  function closeGallery(){$('gallery').classList.remove('open');$('profileLabel').focus();}
+  function moveGallery(delta){galleryIndex=(galleryIndex+delta+profiles.length)%profiles.length;renderGallery();}
+  function drawCard(card,profile,d){
+    var isNight=nightFor(profile,d),mode=isNight?'night':'day',cfg=profile.settings,picture=photoState(profile.id,mode).value;
+    var image=card.querySelector('.wall-image'),face=card.querySelector('.wall-face'),time=card.querySelector('.wall-time'),date=card.querySelector('.wall-date'),shade=card.querySelector('.wall-dim');
+    image.style.backgroundImage=picture?'url('+picture+')':'';
+    var x=Number(cfg[mode+'X']),y=Number(cfg[mode+'Y']);face.style.left=x+'%';face.style.top=y+'%';face.style.transform='translate(-'+x+'%, -'+y+'%)';face.style.color=cfg[mode+'Color'];face.style.fontFamily=fonts[cfg[mode+'Font']]||fonts.system;face.style.fontWeight=cfg[mode+'Weight'];
+    var w=card.clientWidth||280;face.style.fontSize=(w*(cfg.seconds?.105:.14)*Number(cfg.size)/100)+'px';
+    var h=d.getHours(),pad=function(n){return String(n).padStart(2,'0');};time.textContent=(cfg.twelve?(h%12||12):pad(h))+':'+pad(d.getMinutes())+(cfg.seconds?':'+pad(d.getSeconds()):'');date.textContent=d.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long'})+(cfg.twelve?(h<12?' AM':' PM'):'');shade.style.opacity=Math.min(.65,1-Number(isNight?cfg.night:cfg.day)/100);
+  }
+  function renderGallery(){
+    if(!$('gallery').classList.contains('open'))return;
+    galleryIndex=Math.min(galleryIndex,profiles.length-1);var d=new Date(),n=profiles.length,p=profiles[galleryIndex];$('galleryName').textContent=p.name;$('galleryCount').textContent=(galleryIndex+1)+' / '+n+(n>1?'　左右にスワイプして選択':'　＋でセットを追加')+'　・　明るさは見やすく表示';
+    $('wallPrev').hidden=n<2;$('wallNext').hidden=n<2;$('galleryPrev').disabled=n<2;$('galleryNext').disabled=n<2;
+    drawCard($('wallCurrent'),p,d);if(n>1){drawCard($('wallPrev'),profiles[(galleryIndex+n-1)%n],d);drawCard($('wallNext'),profiles[(galleryIndex+1)%n],d);}
+    var dots=$('galleryDots');if(dots.children.length!==n){dots.textContent='';for(var i=0;i<n;i++)dots.appendChild(document.createElement('span'));}Array.prototype.forEach.call(dots.children,function(dot,i){dot.classList.toggle('active',i===galleryIndex);});
+  }
+  $('profileLabel').onclick=openGallery;$('galleryClose').onclick=closeGallery;
+  $('galleryPrev').onclick=function(){moveGallery(-1);};$('galleryNext').onclick=function(){moveGallery(1);};
+  $('wallPrev').onclick=function(){if(Date.now()>suppressSwipeClickUntil)moveGallery(-1);};$('wallNext').onclick=function(){if(Date.now()>suppressSwipeClickUntil)moveGallery(1);};
+  $('galleryUse').onclick=function(){activate(profiles[galleryIndex].id);closeGallery();};
+  $('galleryCustomize').onclick=function(){activate(profiles[galleryIndex].id);closeGallery();openPanel($('profileLabel'),null,true);};
+  $('galleryAdd').onclick=function(){activate(profiles[galleryIndex].id);closeGallery();openPanel($('profileLabel'),null,true);$('addProfile').click();};
+  $('galleryStage').addEventListener('touchstart',function(e){if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;}},{passive:true});
+  $('galleryStage').addEventListener('touchend',function(e){if(touchStartX===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;touchStartX=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2&&profiles.length>1){suppressSwipeClickUntil=Date.now()+450;moveGallery(dx<0?1:-1);}},{passive:true});
+  $('galleryStage').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();moveGallery(-1);}else if(e.key==='ArrowRight'){e.preventDefault();moveGallery(1);}});
   function tick(){
     var d=new Date(),m=d.getHours()*60+d.getMinutes(),a=minutes(s.start),b=minutes(s.end);
     var scheduledNight=a<b?m>=a&&m<b:m>=a||m<b,selection=current().mode;
     var isNight=selection==='auto'?scheduledNight:selection==='night',mode=isNight?'night':'day',h=d.getHours();
     var picture=photoState(activeId,mode).value;
     if(displayedPhoto!==picture){displayedPhoto=picture;$('bg').style.backgroundImage=picture?'url('+picture+')':'';}
-    ['auto','day','night'].forEach(function(name){var button=$('mode'+name.charAt(0).toUpperCase()+name.slice(1)),on=selection===name;button.classList.toggle('selected',on);button.setAttribute('aria-pressed',on?'true':'false');});
-    $('modeAuto').textContent=selection==='auto'?'自動・'+(isNight?'夜':'昼'):'自動';
-    $('modeAuto').setAttribute('aria-label','自動切り替え、現在は'+(isNight?'夜':'昼'));
+    var label=selection==='auto'?'自動・'+(isNight?'夜':'昼'):isNight?'夜':'昼',next=selection==='auto'?'昼':selection==='day'?'夜':'自動';
+    $('modeCycle').textContent=label+' ▾';$('modeCycle').setAttribute('aria-label','現在 '+label+'。押すと'+next+'に切り替え');
     var pad=function(n){return String(n).padStart(2,'0');};
     $('time').textContent=(s.twelve?(h%12||12):pad(h))+':'+pad(d.getMinutes())+(s.seconds?':'+pad(d.getSeconds()):'');
     $('date').textContent=d.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long'})+(s.twelve?(h<12?' AM':' PM'):'');
@@ -200,14 +233,21 @@ button{color:white;background:#ffffff20;border:1px solid #ffffff30;border-radius
     face.style.color=s[mode+'Color'];face.style.fontFamily=fonts[s[mode+'Font']]||fonts.system;face.style.fontWeight=s[mode+'Weight'];
     $('time').style.fontSize='min('+((s.seconds?12:18)*Number(s.size)/100)+'vw,'+(35*Number(s.size)/100)+'vh)';
     $('dv').textContent=s.day+'%';$('nv').textContent=s.night+'%';$('sizeValue').textContent=s.size+'%';updatePhotoLabels();
-    ['dayX','dayY','nightX','nightY'].forEach(function(k){$(k+'Value').textContent=s[k]+'%';});
+    ['dayX','dayY','nightX','nightY'].forEach(function(k){$(k+'Value').textContent=s[k]+'%';});renderGallery();
   }
   setInterval(tick,500);tick();
   $('gear').onclick=function(){openPanel($('gear'));};
-  $('profileLabel').onclick=function(){openPanel($('profileLabel'));};
-  function closePanel(){$('panel').classList.remove('open');(panelOpener||$('gear')).focus();}
+  function closePanel(){$('panel').classList.remove('open');if(panelReturnToGallery){panelReturnToGallery=false;openGallery();}else (panelOpener||$('gear')).focus();}
   $('close').onclick=closePanel;$('closeTop').onclick=closePanel;
   document.addEventListener('keydown',function(event){
+    if($('gallery').classList.contains('open')){
+      if(event.key==='Escape'){event.preventDefault();closeGallery();return;}
+      if(event.key==='Tab'){
+        var gallery=$('gallery'),items=Array.prototype.filter.call(gallery.querySelectorAll('button:not([disabled]),[tabindex="0"]'),function(el){return el.getClientRects().length>0;});
+        if(items.length){var head=items[0],tail=items[items.length-1],focus=document.activeElement;if(event.shiftKey&&(focus===head||!gallery.contains(focus))){event.preventDefault();tail.focus();}else if(!event.shiftKey&&(focus===tail||!gallery.contains(focus))){event.preventDefault();head.focus();}}
+      }
+      return;
+    }
     var panel=$('panel');if(!panel.classList.contains('open'))return;
     if(event.key==='Escape'){event.preventDefault();closePanel();return;}
     if(event.key==='Tab'){
